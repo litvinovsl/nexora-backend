@@ -1,0 +1,9 @@
+import 'reflect-metadata';
+import { webcrypto } from 'crypto';
+
+if (!globalThis.crypto) {
+  Object.defineProperty(globalThis, 'crypto', {
+    value: webcrypto,
+    configurable: true,
+  });
+}
